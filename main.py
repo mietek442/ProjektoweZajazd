@@ -14,4 +14,8 @@ def zajazd(x):
 # kod = wynik 
 # wynik = ocen_ruch(kod, tablicagracza)
 
+print("Dostępne kolory:", kolory)
+x = input("Wpisz 4 kolory oddzielone spacjami: ")
+tab = x.split()
+zajazd(tab)
 
