@@ -1,17 +1,35 @@
-import random
+from silnik import losuj_kod, zajazd, kolory
 from ocena import ocen_ruch
-kolory = ["czerwony", "żółty", "zielony", "pomarańczowy", "niebieski", "czarny", "fioletowy"]
 
+kod = losuj_kod()
+proby=0
+wygrana = False
 
-def zajazd(x):
-    wynik = random.sample(kolory, 4)
-    print("Wpisz 4 kolory: (czerwony, żółty, zielony, pomarańczowy, niebieski, czarny, fioletowy)\n")
-    if len(x) != 4:
-        print("Podano złą ilość kolorów!")
-    else:
-        proby = 0
-        wygrana = False
-# kod = wynik 
-# wynik = ocen_ruch(kod, tablicagracza)
+print("Mastermind")
+print("dostepne kolory :", kolory)
 
+while wygrana == False:
+    x = input("Wpisz 4 rozne kolory po spacji: ")
+    x=x.lower()
+    tablicagracza = x.split()
 
+    if zajazd(tablicagracza):
+        proby = proby + 1
+        wynik=ocen_ruch(kod, tablicagracza)
+        print("trafienia:", wynik)
+
+        if wynik == 0:
+            print("nic nie trafiles")
+        else:
+            for i in range(4):
+                if tablicagracza[i] == kod[i]:
+                    pozycja = i + 1
+                    print("trafiona pozycja :", pozycja)
+
+        if wynik == 4:
+            wygrana=True
+        else:
+            print("liczba prob:", proby)
+
+print("wygałes")
+print("Liczba prób :", proby)
